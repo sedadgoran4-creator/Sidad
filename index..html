@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مارکێت سیداد | Market Sidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;900&family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: #131926;
+            --card-border: #1e293b;
+            --neon-green: #10b981;
+            --neon-bright: #22c55e;
+            --neon-glow: rgba(34, 197, 94, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Kufi Arabic', 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #04070d;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .mobile-shell {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--card-border);
+            border-right: 1px solid var(--card-border);
+            overflow-x: hidden;
+            padding-bottom: 84px;
+        }
+
+        /* ================= ئینترۆی پێشوازی ================= */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #0f2922 0%, #060911 85%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            overflow: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #intro-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #intro-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            animation: popUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .intro-logo-wrap {
+            width: 120px;
+            height: 120px;
+            border-radius: 28px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--neon-bright), #059669);
+            box-shadow: 0 0 35px var(--neon-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .intro-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+            background: #0b111e;
+        }
+
+        .intro-title {
+            font-size: 23px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 20px var(--neon-glow);
+            line-height: 1.5;
+        }
+
+        .intro-title span {
+            color: var(--neon-bright);
+            display: block;
+            font-size: 27px;
+            margin-top: 4px;
+        }
+
+        .intro-loader {
+            width: 140px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .intro-loader-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--neon-bright);
+            box-shadow: 0 0 10px var(--neon-bright);
+            animation: loadBar 3.2s ease-in-out forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ================= سەرپەڕە: لۆگۆ لە سەرەوە و سێرچ ================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 13, 22, 0.94);
+            backdrop-filter: blur(12px);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1.5px solid var(--neon-bright);
+            box-shadow: 0 0 12px var(--neon-glow);
+            background: #131926;
+        }
+
+        .brand-title h1 {
+            font-size: 17px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .brand-title p {
+            font-size: 11px;
+            color: var(--neon-bright);
+            font-weight: 600;
+        }
+
+        /* سێرچ بار */
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px 16px 10px 46px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--neon-bright);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+        }
+
+        .search-icon-box {
+            position: absolute;
+            left: 6px;
+            width: 34px;
+            height: 34px;
+            background: var(--neon-bright);
+            color: #051b0e;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* ================= ناوەڕۆک و تابی بەشەکان لە تەنیشت یەک ================= */
+        .main-content {
+            padding: 10px 16px 24px;
+            flex: 1;
+        }
+
+        .category-tabs-bar {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .category-tabs-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tab {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .category-tab.active {
+            color: #03150a;
+            background: var(--neon-bright);
+            border-color: var(--neon-bright);
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.28);
+        }
+
+        .tab-count {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .category-tab.active .tab-count {
+            background: rgba(3, 21, 10, 0.18);
+            color: #03150a;
+        }
+
+        .section-box {
+            margin-bottom: 14px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 11px;
+        }
+
+        .product-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: var(--neon-bright);
+        }
+
+        .product-card.selected {
+            border-color: var(--neon-bright);
+            background: linear-gradient(180deg, rgba(34, 197, 94, 0.14) 0%, #131926 100%);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
+        }
+
+        .check-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 5;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--neon-bright);
+            color: #03150a;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+            border: 2px solid #090d16;
+            animation: popCheck 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+
+        .product-card.selected .check-badge {
+            display: flex;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #0b101b;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+
+        .product-footer-text {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.5;
+            text-align: center;
+            padding-top: 4px;
+            margin-bottom: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .select-btn {
+            width: 100%;
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 11px;
+            padding: 8px 6px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .product-card.selected .select-btn {
+            background: var(--neon-bright);
+            color: #03150a;
+            border-color: var(--neon-bright);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+
+        .select-btn:active {
+            transform: scale(0.95);
+        }
+
+        .empty-notice {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 28px 16px;
+            border: 1px dashed var(--card-border);
+            border-radius: 16px;
+            color: var(--text-muted);
+            font-size: 12.5px;
+        }
+
+        /* ================= شریتی خوارەوە وەک ئەپەکان ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 80;
+            background: rgba(11, 16, 27, 0.96);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid var(--card-border);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 8px 10px 10px;
+            gap: 8px;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 4px;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:active {
+            transform: scale(0.94);
+        }
+
+        .nav-item.active,
+        .nav-item.has-items {
+            color: var(--neon-bright);
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav-item span {
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 2px;
+            right: 22%;
+            background: var(--neon-bright);
+            color: #03150a;
+            font-size: 10px;
+            font-weight: 900;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 99px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #090d16;
+        }
+
+        .cart-badge.show {
+            display: flex;
+        }
+
+        /* ================= پەنجەرەی سەری شاشە (قایمە و حیساب / خەڵات / ناونیشان) ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(2, 6, 14, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeInBg 0.2s ease;
+        }
+
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 460px;
+            background: #111827;
+            border: 1.5px solid #263349;
+            border-radius: 22px;
+            padding: 18px 16px;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.65);
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            animation: slideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-bottom: 68px;
+        }
+
+        @keyframes slideUpSheet {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .modal-title svg {
+            color: var(--neon-bright);
+        }
+
+        .close-modal-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            overflow-y: auto;
+            flex: 1;
+            padding-left: 2px;
+        }
+
+        /* لیستی قایمە و حیساب */
+        .bill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .bill-row {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .bill-item-info {
+            flex: 1;
+        }
+
+        .bill-item-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.45;
+        }
+
+        .bill-item-math {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--neon-bright);
+            margin-top: 3px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #0b101b;
+            padding: 4px 6px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: #1e293b;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn.plus {
+            background: var(--neon-bright);
+            color: #03150a;
+        }
+
+        .qty-val {
+            min-width: 20px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .remove-row-btn {
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .bill-summary {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed #2d3b52;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .total-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(16, 185, 129, 0.08));
+            border: 1.5px solid var(--neon-bright);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .total-label {
+            font-size: 14px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .total-amount {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--neon-bright);
+        }
+
+        .clear-bill-btn {
+            width: 100%;
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 12px;
+            padding: 9px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .info-card-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            line-height: 1.85;
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .info-icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1.5px solid var(--neon-bright);
+            color: var(--neon-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ئینترۆی سەرەتا -->
+    <div id="intro-screen">
+        <canvas id="intro-canvas"></canvas>
+        <div class="intro-content">
+            <div class="intro-logo-wrap">
+                <img src="https://i.postimg.cc/6qvKYV03/IMG-2647.png" onerror="this.onerror=null; this.style.display='none';" alt="لۆگۆی مارکێت سیداد" id="introLogoImg">
+            </div>
+            <div class="intro-title">
+                بەخێربێن بۆ
+                <span>مارکێت سیداد</span>
+            </div>
+            <div class="intro-loader">
+                <div class="intro-loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-shell">
+        <!-- سەرپەڕە: لۆگۆ لە سەرەوە و سێرچ -->
+        <header class="app-header">
+            <div class="top-bar">
+                <div class="brand-box">
+                    <img src="https://i.postimg.cc/6qvKYV03/IMG-2647.png" onerror="this.onerror=null; this.style.display='none';" alt="لۆگۆ" class="header-logo" id="headerLogoImg">
+                    <div class="brand-title">
+                        <h1>مارکێت سیداد</h1>
+                        <p>بەخێربێن</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سێرچ لە سەرەوە -->
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-input" list="allSuggestions" placeholder="گەڕان لە کاڵاکان..." oninput="filterItems()">
+                <datalist id="allSuggestions">
+                    <option value="جبسی مزمز سادە نرخ ٢٥٠ دینار"></option>
+                    <option value="جبسی مزمز ترش بە ٢٥٠ دینار"></option>
+                    <option value="جبس لوسی پەنیر نرخ بە ٢٥٠ دینار"></option>
+                    <option value="جبسی مزمز تری نرخ بە ٢٥٠ دینار"></option>
+                    <option value="جبسی کاپتن بژار نرخ بە ٢٥٠ دینار"></option>
+                    <option value="جبسی کیکۆ فیل نرج بە ٢٥٠ دینار"></option>
+                    <option value="جبس فاخر هەریری گەنمەشانی نرخ ٢٥٠ دینار"></option>
+                    <option value="جبس فاخر هەریری پەنیر نرخ ٢٥٠ دینار"></option>
+                    <option value="جبس جی تۆپ نرخ ٢*٢٥٠ دینار"></option>
+                    <option value="جبس ئەڵماس نرخ ٢*٢٥٠ دینار"></option>
+                    <option value="جبس کیکۆ پیزە سمۆرە نرخ بە ٢٥٠ دینار"></option>
+                    <option value="کێک گول گەنم نرخ بە ٢٥٠ دینار"></option>
+                    <option value="کێک بندەق دیلوکس نرخ بە ٢٥٠ دینار"></option>
+                    <option value="کێک تۆرینۆ نرخ بە ٢٥٠ دینار"></option>
+                    <option value="کێک کۆم نرخ بە ٢٥٠ دینار"></option>
+                    <option value="کێک نەمبەر وەن نرخ بە ٢٥٠ دینار"></option>
+                    <option value="کێک شوکو پای نرخ ٢*٢٥٠"></option>
+                    <option value="کێک فۆکس دێلسا نرخ ٢*٢٥٠"></option>
+                    <option value="دانەوێڵەی کاکاو شەهدینە نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک تومۆر نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک ئیکوان نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک سۆتار نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک دۆرکیت نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک مای کینگ نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک سێ دەیز نرخ بە ٢*٢٥٠"></option>
+                    <option value="کێک لالائی نرخ بە ٢*٢٥٠ دینار"></option>
+                    <option value="کێک لاکسوری نرخ بە ٤*٢٥٠ دینار"></option>
+                    <option value="کێک تێست ئایت نرخ ٢*٢٥٠ دینار"></option>
+                    <option value="کێک تەنومەند نرخ بە ٢*٢٥٠ دینار"></option>
+                    <option value="کێک ئۆلێرۆ نرخ بە ٢*٢٥٠ دینار"></option>
+                    <option value="ئەندۆمی نرخ بە ٢٥٠ دینار"></option>
+                    <option value="بنێشت نرخ بە ٢*٢٥٠ دینار"></option>
+                    <option value="زایت ئالین نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="فاس شوف نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="سبخ قۆندرە نرخ بە ٥٠٠ دینار"></option>
+                    <option value="صاص نرخ بە ٧٥٠ دینار"></option>
+                    <option value="معجین ددان نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="لسقەی برینداری نرخ بە ٢٥٠ دینار"></option>
+                    <option value="وازەلین نرخ دیار نیە"></option>
+                    <option value="پاتری گەورە و بچووک نرخ بە ٥٠٠ دینار"></option>
+                    <option value="تۆز شەربەت پرتقال نرخ بە ٢*٢٥٠"></option>
+                    <option value="دەرمان کێک سۆر ( ڤانێلا ) نرخ بە ٣*٢٥٠"></option>
+                    <option value="بوڕیش نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="گەنمەشانی نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="ساوار نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="گەرم کوتای نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="شعریەی ناو برنج نرخ بە ٢٥٠ دینار"></option>
+                    <option value="لیمەندۆزی نرخ بە ٢٥٠ دینار"></option>
+                    <option value="سماق نرخ بە ٢*٢٥٠"></option>
+                    <option value="فستەق نرخ بە ٢*٢٥٠"></option>
+                    <option value="کش مش نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="تەحین نرخ بە ٥٠٠٠ دینار"></option>
+                    <option value="دۆشاب نرخ بە ١٥٠٠ دینار"></option>
+                    <option value="کلێنس نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="شیر نرخ بە ٢٢٥٠"></option>
+                    <option value="جەلاتی سەفەری نرخ بە ١٠٠٠ دینار"></option>
+                    <option value="تێل ئامان"></option>
+                    <option value="کەی نۆ نرخ بە ٥٠٠ دینار"></option>
+                    <option value="ئارسوفۆرس ( تایگەر روبعی ) نرخ بە ٢٥٠ دینار"></option>
+                    <option value="ببسی زاگرۆس نرخ بە ٢٥٠ دینار"></option>
+                    <option value="ببسی زاگرۆس نرخ بە ٥٠٠ دینار"></option>
+                    <option value="شەربەت رەنج ٢*٢٥٠ دینار"></option>
+                    <option value="خۆخ دانیا نرخ بە ٢٥٠ دینار"></option>
+                    <option value="ماست جاموس نرخ بە ٣٥٠٠"></option>
+                    <option value="پێپسی نرخ بە ١٥٠٠ دینار"></option>
+                </datalist>
+                <div class="search-icon-box">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- ناوەڕۆک -->
+        <main class="main-content">
+            <!-- دوگمەی بەشەکان لە یەک ڕیزدا (سکرۆڵ دەکرێت بە تەنیشتدا) -->
+            <div class="category-tabs-bar" role="tablist">
+                <button type="button" id="tabChips" class="category-tab active" onclick="switchCategory('chips', this)">
+                    <span>جبسەکان</span>
+                    <span class="tab-count" id="chipsCount">11</span>
+                </button>
+                <button type="button" id="tabCakes" class="category-tab" onclick="switchCategory('cakes', this)">
+                    <span>کێکەکان</span>
+                    <span class="tab-count" id="cakesCount">21</span>
+                </button>
+                <button type="button" id="tabHome" class="category-tab" onclick="switchCategory('home', this)">
+                    <span>پێداویستیەکانی ماڵ</span>
+                    <span class="tab-count" id="homeCount">25</span>
+                </button>
+                <button type="button" id="tabFridge" class="category-tab" onclick="switchCategory('fridge', this)">
+                    <span>غرات ناو سەلاجە</span>
+                    <span class="tab-count" id="fridgeCount">8</span>
+                </button>
+            </div>
+
+            <!-- بەشی جبسەکان -->
+            <section class="section-box" id="chipsSection">
+                <div id="chipsGrid" class="products-grid"></div>
+            </section>
+
+            <!-- بەشی کێکەکان -->
+            <section class="section-box" id="cakesSection" style="display: none;">
+                <div id="cakesGrid" class="products-grid"></div>
+            </section>
+
+            <!-- بەشی پێداویستیەکانی ماڵ -->
+            <section class="section-box" id="homeSection" style="display: none;">
+                <div id="homeGrid" class="products-grid"></div>
+            </section>
+
+            <!-- بەشی غرات ناو سەلاجە -->
+            <section class="section-box" id="fridgeSection" style="display: none;">
+                <div id="fridgeGrid" class="products-grid"></div>
+            </section>
+        </main>
+
+        <!-- شریتی خوارەوە وەک ئەپەکان -->
+        <nav class="bottom-nav" aria-label="بەشەکانی خوارەوە">
+            <button type="button" id="navBillBtn" class="nav-item" onclick="openModal('billModal')">
+                <span id="cartBadge" class="cart-badge">0</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                    <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                    <line x1="9" y1="12" x2="15" y2="12"></line>
+                    <line x1="9" y1="16" x2="13" y2="16"></line>
+                </svg>
+                <span>قایمە و حیساب</span>
+            </button>
+
+            <button type="button" id="navGiftBtn" class="nav-item" onclick="openModal('giftModal')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+                <span>خەڵات</span>
+            </button>
+
+            <button type="button" id="navAddrBtn" class="nav-item" onclick="openModal('addrModal')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>ناونیشان</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- پەنجەرەی قایمە و حیساب -->
+    <div id="billModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'billModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="8" y1="10" x2="16" y2="10"></line>
+                        <line x1="8" y1="14" x2="12" y2="14"></line>
+                    </svg>
+                    <span>قایمە و حیساب</span>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeModal('billModal')">✕</button>
+            </div>
+            <div class="modal-body" id="billModalBody"></div>
+        </div>
+    </div>
+
+    <!-- پەنجەرەی خەڵات -->
+    <div id="giftModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'giftModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                        <rect x="2" y="7" width="20" height="5"></rect>
+                        <line x1="12" y1="22" x2="12" y2="7"></line>
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                    </svg>
+                    <span>خەڵاتەکانی مارکێت سیداد</span>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeModal('giftModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-card-box">
+                    <div class="info-icon-circle">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                            <rect x="2" y="7" width="20" height="5"></rect>
+                            <line x1="12" y1="22" x2="12" y2="7"></line>
+                            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                        </svg>
+                    </div>
+                    لە مارکێت سیداد کاتێ شتێ دەکڕی لەبەرامبەردا بە خۆڕای کارت وەردەگری گەر قسمەت بوو دەبیە خاوەن خەڵات
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- پەنجەرەی ناونیشان -->
+    <div id="addrModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'addrModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>ناونیشانی مارکێت سیداد</span>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeModal('addrModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-card-box">
+                    <div class="info-icon-circle">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    ناویشانی مارکێتی سیداد دەکەوێت ناحیەی کەلەکچی، گەڕەکی گلەشین بەرامبەر بایەع.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ئیفێکتی بارینی گەردیلە درەوشاوەکان لە ئینترۆ
+        const canvas = document.getElementById('intro-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 4 + 1.5,
+                speedY: Math.random() * 2.5 + 1.2,
+                speedX: (Math.random() - 0.5) * 0.8,
+                color: Math.random() > 0.35 ? '#22c55e' : '#fbbf24',
+                alpha: Math.random() * 0.8 + 0.2
+            });
+        }
+
+        let animId;
+        function animateIntro() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.alpha;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = p.color;
+                ctx.fill();
+
+                p.y += p.speedY;
+                p.x += p.speedX;
+                if (p.y > canvas.height) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+            animId = requestAnimationFrame(animateIntro);
+        }
+        animateIntro();
+
+        // لابردنی ئینترۆ دوای 3.3 چرکە
+        setTimeout(() => {
+            const intro = document.getElementById('intro-screen');
+            intro.classList.add('fade-out');
+            setTimeout(() => {
+                cancelAnimationFrame(animId);
+                intro.style.display = 'none';
+            }, 850);
+        }, 3300);
+
+        // بەشی جبسەکان
+        const chipsItems = [
+            {
+                id: "chips_1",
+                title: "جبسی مزمز سادە نرخ ٢٥٠ دینار",
+                img: "https://i.postimg.cc/gkvFjHkf/IMG-2654.png"
+            },
+            {
+                id: "chips_2",
+                title: "جبسی مزمز ترش بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/fLmHNMv8/IMG-2657.png"
+            },
+            {
+                id: "chips_3",
+                title: "جبس لوسی پەنیر نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/0MW8jD77/IMG-2659.png"
+            },
+            {
+                id: "chips_4",
+                title: "جبسی مزمز تری نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/ZWZ1k0dC/IMG-2660.png"
+            },
+            {
+                id: "chips_5",
+                title: "جبسی کاپتن بژار نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/2S8SCcN6/IMG-2692.png"
+            },
+            {
+                id: "chips_6",
+                title: "جبسی کیکۆ فیل نرج بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/xd5RBM4T/IMG-2695.png"
+            },
+            {
+                id: "chips_7",
+                title: "جبس فاخر هەریری گەنمەشانی نرخ ٢٥٠ دینار",
+                img: "https://i.postimg.cc/yYR2tpXS/IMG-2696.png"
+            },
+            {
+                id: "chips_8",
+                title: "جبس فاخر هەریری پەنیر نرخ ٢٥٠ دینار",
+                img: "https://i.postimg.cc/LsxWLcRD/IMG-2697.png"
+            },
+            {
+                id: "chips_9",
+                title: "جبس جی تۆپ نرخ ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/fWGrcj42/IMG-2698.png"
+            },
+            {
+                id: "chips_10",
+                title: "جبس ئەڵماس نرخ ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/QC1S4wGD/IMG-2699.png"
+            },
+            {
+                id: "chips_11",
+                title: "جبس کیکۆ پیزە سمۆرە نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/3NKdZNsv/IMG-2711.png"
+            }
+        ];
+
+        // بەشی کێکەکان
+        const cakesItems = [
+            {
+                id: "cakes_1",
+                title: "کێک گول گەنم نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/hvSf0vk1/IMG-2712.png"
+            },
+            {
+                id: "cakes_2",
+                title: "کێک بندەق دیلوکس نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/wM67kMCF/IMG-2713.png"
+            },
+            {
+                id: "cakes_3",
+                title: "کێک تۆرینۆ نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/Y0phx05d/IMG-2714.png"
+            },
+            {
+                id: "cakes_4",
+                title: "کێک کۆم نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/tJXYzJK2/IMG-2715.png"
+            },
+            {
+                id: "cakes_5",
+                title: "کێک نەمبەر وەن نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/GtcHjtWM/IMG-2716.png"
+            },
+            {
+                id: "cakes_6",
+                title: "کێک شوکو پای نرخ ٢*٢٥٠",
+                img: "https://i.postimg.cc/HswHRRnJ/IMG-2776.png"
+            },
+            {
+                id: "cakes_7",
+                title: "کێک فۆکس دێلسا نرخ ٢*٢٥٠",
+                img: "https://i.postimg.cc/tC3ywwJ6/IMG-2777.png"
+            },
+            {
+                id: "cakes_8",
+                title: "دانەوێڵەی کاکاو شەهدینە نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/ZCsXPrch/IMG-2778.png"
+            },
+            {
+                id: "cakes_9",
+                title: "کێک تومۆر نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/sg3yrmGD/IMG-2779.png"
+            },
+            {
+                id: "cakes_10",
+                title: "کێک ئیکوان نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/6pBwXc43/IMG-2780.png"
+            },
+            {
+                id: "cakes_11",
+                title: "کێک سۆتار نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/Vkz18g0S/IMG-2781.png"
+            },
+            {
+                id: "cakes_12",
+                title: "کێک دۆرکیت نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/nhnZJ29D/IMG-2782.png"
+            },
+            {
+                id: "cakes_13",
+                title: "کێک مای کینگ نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/FHhm4pkd/IMG-2783.png"
+            },
+            {
+                id: "cakes_14",
+                title: "کێک سێ دەیز نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/rwqckjR4/IMG-2784.png"
+            },
+            {
+                id: "cakes_15",
+                title: "کێک لالائی نرخ بە ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/kgnmr0nV/IMG-2841.png"
+            },
+            {
+                id: "cakes_16",
+                title: "کێک لاکسوری نرخ بە ٤*٢٥٠ دینار",
+                img: "https://i.postimg.cc/Rhrkg8sd/IMG-2842.png"
+            },
+            {
+                id: "cakes_17",
+                title: "کێک تێست ئایت نرخ ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/vZPCJD28/IMG-2843.png"
+            },
+            {
+                id: "cakes_18",
+                title: "کێک تەنومەند نرخ بە ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/BQpzFX08/IMG-2844.png"
+            },
+            {
+                id: "cakes_19",
+                title: "کێک ئۆلێرۆ نرخ بە ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/ZqBsXHyV/IMG-2845.png"
+            },
+            {
+                id: "cakes_20",
+                title: "ئەندۆمی نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/QCbfcnvw/IMG-2846.png"
+            },
+            {
+                id: "cakes_21",
+                title: "بنێشت نرخ بە ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/MK6PzqQS/IMG-2847.png"
+            }
+        ];
+
+        // بەشی پێداویستیەکانی ماڵ
+        const homeItems = [
+            {
+                id: "home_1",
+                title: "زایت ئالین نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/4dyncFjT/IMG-2785.png"
+            },
+            {
+                id: "home_2",
+                title: "فاس شوف نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/k5BB6pk1/IMG-2786.png"
+            },
+            {
+                id: "home_3",
+                title: "سبخ قۆندرە نرخ بە ٥٠٠ دینار",
+                img: "https://i.postimg.cc/BZBkq9W2/IMG-2840.png"
+            },
+            {
+                id: "home_4",
+                title: "صاص نرخ بە ٧٥٠ دینار",
+                img: "https://i.postimg.cc/0ybBdzz9/IMG-2839.png"
+            },
+            {
+                id: "home_5",
+                title: "معجین ددان نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/s2WHqb9X/IMG-2838.png"
+            },
+            {
+                id: "home_6",
+                title: "لسقەی برینداری نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/cHM94Yzs/IMG-2837.png"
+            },
+            {
+                id: "home_7",
+                title: "وازەلین نرخ دیار نیە",
+                img: "https://i.postimg.cc/GtXXvRrN/IMG-2836.png"
+            },
+            {
+                id: "home_8",
+                title: "پاتری گەورە و بچووک نرخ بە ٥٠٠ دینار",
+                img: "https://i.postimg.cc/RVbPFvg0/IMG-2804.png"
+            },
+            {
+                id: "home_9",
+                title: "تۆز شەربەت پرتقال نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/9Q6JdJ5Q/IMG-2803.png"
+            },
+            {
+                id: "home_10",
+                title: "دەرمان کێک سۆر ( ڤانێلا ) نرخ بە ٣*٢٥٠",
+                img: "https://i.postimg.cc/hjrsqnJX/IMG-2802.png"
+            },
+            {
+                id: "home_11",
+                title: "بوڕیش نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/NMg8DndJ/IMG-2801.png"
+            },
+            {
+                id: "home_12",
+                title: "گەنمەشانی نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/V6DqVFT0/IMG-2800.png"
+            },
+            {
+                id: "home_13",
+                title: "ساوار نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/VsZ99Dng/IMG-2799.png"
+            },
+            {
+                id: "home_14",
+                title: "گەرم کوتای نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/8PFRZMb5/IMG-2796.png"
+            },
+            {
+                id: "home_15",
+                title: "شعریەی ناو برنج نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/pTGjZLhv/IMG-2795.png"
+            },
+            {
+                id: "home_16",
+                title: "لیمەندۆزی نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/T1BWzNcw/IMG-2797.png"
+            },
+            {
+                id: "home_17",
+                title: "سماق نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/8PrvRD15/IMG-2793.png"
+            },
+            {
+                id: "home_18",
+                title: "فستەق نرخ بە ٢*٢٥٠",
+                img: "https://i.postimg.cc/GmFsfQ85/IMG-2792.png"
+            },
+            {
+                id: "home_19",
+                title: "کش مش نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/yJg8nBtV/IMG-2789.png"
+            },
+            {
+                id: "home_20",
+                title: "تەحین نرخ بە ٥٠٠٠ دینار",
+                img: "https://i.postimg.cc/MTFcB3Nn/IMG-2790.png"
+            },
+            {
+                id: "home_21",
+                title: "دۆشاب نرخ بە ١٥٠٠ دینار",
+                img: "https://i.postimg.cc/L5gJ3BFT/IMG-2791.png"
+            },
+            {
+                id: "home_22",
+                title: "کلێنس نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/HjGVZcp7/IMG-2787.png"
+            },
+            {
+                id: "home_23",
+                title: "شیر نرخ بە ٢٢٥٠",
+                img: "https://i.postimg.cc/zGFFh5jD/IMG-2788.png"
+            },
+            {
+                id: "home_24",
+                title: "جەلاتی سەفەری نرخ بە ١٠٠٠ دینار",
+                img: "https://i.postimg.cc/tTF56gxZ/IMG-2881.png"
+            },
+            {
+                id: "home_25",
+                title: "تێل ئامان",
+                img: "https://i.postimg.cc/J0q5TdKw/IMG-2889.png"
+            }
+        ];
+
+        // بەشی غرات ناو سەلاجە
+        const fridgeItems = [
+            {
+                id: "fridge_1",
+                title: "کەی نۆ نرخ بە ٥٠٠ دینار",
+                img: "https://i.postimg.cc/65sRCzQB/IMG-2870.png"
+            },
+            {
+                id: "fridge_2",
+                title: "ئارسوفۆرس ( تایگەر روبعی ) نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/xTSJXCsX/IMG-2869.png"
+            },
+            {
+                id: "fridge_3",
+                title: "ببسی زاگرۆس نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/P5V5QrMY/IMG-2868.png"
+            },
+            {
+                id: "fridge_4",
+                title: "ببسی زاگرۆس نرخ بە ٥٠٠ دینار",
+                img: "https://i.postimg.cc/bNzYX2C0/IMG-2865.png"
+            },
+            {
+                id: "fridge_5",
+                title: "شەربەت رەنج ٢*٢٥٠ دینار",
+                img: "https://i.postimg.cc/4yFXbWzj/IMG-2877.png"
+            },
+            {
+                id: "fridge_6",
+                title: "خۆخ دانیا نرخ بە ٢٥٠ دینار",
+                img: "https://i.postimg.cc/NMHnPpvG/IMG-2878.png"
+            },
+            {
+                id: "fridge_7",
+                title: "ماست جاموس نرخ بە ٣٥٠٠",
+                img: "https://i.postimg.cc/NjCPsWgL/IMG-2879.png"
+            },
+            {
+                id: "fridge_8",
+                title: "پێپسی نرخ بە ١٥٠٠ دینار",
+                img: "https://i.postimg.cc/5NnsgZQt/IMG-2880.png"
+            }
+        ];
+
+        const allProductsMap = {};
+        [...chipsItems, ...cakesItems, ...homeItems, ...fridgeItems].forEach(item => {
+            allProductsMap[item.id] = item;
+        });
+
+        // گۆڕینی ژمارەی کوردی و عەرەبی بۆ ئینگلیزی
+        function normalizeDigits(str) {
+            const map = {
+                '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+                '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'
+            };
+            return str.replace(/[٠-٩۰-۹]/g, d => map[d]);
+        }
+
+        function toKurdishDigits(num) {
+            const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+            return String(num).replace(/\d/g, d => map[d]);
+        }
+
+        function formatIQD(num) {
+            return toKurdishDigits(num.toLocaleString('en-US')) + ' دینار';
+        }
+
+        // شیکردنەوەی نرخ و ئۆفەرەکان (وەک ٢*٢٥٠ یان ٤*٢٥٠)
+        function parsePricing(title) {
+            const norm = normalizeDigits(title);
+            // پشکنینی شێوازی وەک 2*250 یان 4*250
+            const bundleMatch = norm.match(/(\d+)\s*[*×x]\s*(\d+)/);
+            if (bundleMatch) {
+                const packCount = parseInt(bundleMatch[1], 10);
+                const packPrice = parseInt(bundleMatch[2], 10);
+                return {
+                    isBundle: true,
+                    packCount: packCount,
+                    packPrice: packPrice,
+                    unitPrice: packPrice / packCount,
+                    unknownPrice: false
+                };
+            }
+            // پشکنینی نرخی ئاسایی وەک ١٠٠٠ یان ٢٥٠
+            const singleMatch = norm.match(/(\d+)/);
+            if (singleMatch) {
+                const price = parseInt(singleMatch[1], 10);
+                return {
+                    isBundle: false,
+                    packCount: 1,
+                    packPrice: price,
+                    unitPrice: price,
+                    unknownPrice: false
+                };
+            }
+            return {
+                isBundle: false,
+                packCount: 1,
+                packPrice: 0,
+                unitPrice: 0,
+                unknownPrice: true
+            };
+        }
+
+        // حیسابکردنی نرخی بڕی دیاریکراو بۆ هەر کاڵایەک
+        function calculateItemSubtotal(title, qty) {
+            const info = parsePricing(title);
+            if (info.unknownPrice) {
+                return { total: 0, detailText: 'نرخ دیاری نەکراوە' };
+            }
+            if (info.isBundle) {
+                const fullPacks = Math.floor(qty / info.packCount);
+                const remainder = qty % info.packCount;
+                const total = (fullPacks * info.packPrice) + (remainder * info.unitPrice);
+                let detail = `${toKurdishDigits(qty)} دانە (`;
+                if (fullPacks > 0 && remainder > 0) {
+                    detail += `${toKurdishDigits(fullPacks)} دەستەی ${toKurdishDigits(info.packCount)}ی + ${toKurdishDigits(remainder)} دانە`;
+                } else if (fullPacks > 0) {
+                    detail += `${toKurdishDigits(fullPacks)} دەستەی ${toKurdishDigits(info.packCount)} دانەیی × ${toKurdishDigits(info.packPrice)}`;
+                } else {
+                    detail += `دەستەی ${toKurdishDigits(info.packCount)} دانە بە ${toKurdishDigits(info.packPrice)} دینار`;
+                }
+                detail += `) = ${formatIQD(total)}`;
+                return { total, detailText: detail };
+            } else {
+                const total = qty * info.unitPrice;
+                return {
+                    total,
+                    detailText: `${toKurdishDigits(qty)} دانە × ${toKurdishDigits(info.unitPrice)} = ${formatIQD(total)}`
+                };
+            }
+        }
+
+        // سەبەتەی هەڵبژێردراوەکان: { itemId: qty }
+        const selectedCart = {};
+        let activeCategory = 'chips';
+
+        function toggleSelectItem(itemId) {
+            if (selectedCart[itemId]) {
+                delete selectedCart[itemId];
+            } else {
+                selectedCart[itemId] = 1;
+            }
+            updateCartBadge();
+            filterItems();
+        }
+
+        function changeItemQty(itemId, delta) {
+            if (!selectedCart[itemId]) return;
+            selectedCart[itemId] += delta;
+            if (selectedCart[itemId] <= 0) {
+                delete selectedCart[itemId];
+            }
+            updateCartBadge();
+            renderBillModal();
+            filterItems();
+        }
+
+        function removeBillItem(itemId) {
+            delete selectedCart[itemId];
+            updateCartBadge();
+            renderBillModal();
+            filterItems();
+        }
+
+        function clearAllBill() {
+            Object.keys(selectedCart).forEach(k => delete selectedCart[k]);
+            updateCartBadge();
+            renderBillModal();
+            filterItems();
+        }
+
+        function updateCartBadge() {
+            const ids = Object.keys(selectedCart);
+            const totalUnits = ids.reduce((sum, id) => sum + selectedCart[id], 0);
+            const badge = document.getElementById('cartBadge');
+            const navBillBtn = document.getElementById('navBillBtn');
+            badge.textContent = toKurdishDigits(totalUnits);
+            if (totalUnits > 0) {
+                badge.classList.add('show');
+                navBillBtn.classList.add('has-items');
+            } else {
+                badge.classList.remove('show');
+                navBillBtn.classList.remove('has-items');
+            }
+        }
+
+        function buildCardsHTML(list) {
+            return list.map(item => {
+                const isSelected = Boolean(selectedCart[item.id]);
+                return `
+                    <div class="product-card ${isSelected ? 'selected' : ''}" onclick="toggleSelectItem('${item.id}')">
+                        <div class="check-badge" title="هەڵبژێردراوە">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <img src="${item.img}" onerror="this.onerror=null; this.style.display='none';" alt="${item.title}" class="product-img">
+                            <div class="product-footer-text">${item.title}</div>
+                        </div>
+                        <button type="button" class="select-btn">
+                            ${isSelected ? '✓ دەستنیشانکراوە' : 'دەستنیشانکردن'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchCategory(cat, btnEl) {
+            activeCategory = cat;
+            document.getElementById('tabChips').classList.toggle('active', cat === 'chips');
+            document.getElementById('tabCakes').classList.toggle('active', cat === 'cakes');
+            document.getElementById('tabHome').classList.toggle('active', cat === 'home');
+            document.getElementById('tabFridge').classList.toggle('active', cat === 'fridge');
+            if (btnEl && btnEl.scrollIntoView) {
+                btnEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+            filterItems();
+        }
+
+        function renderAll(chipsList, cakesList, homeList, fridgeList, query = "") {
+            const chipsGrid = document.getElementById('chipsGrid');
+            const cakesGrid = document.getElementById('cakesGrid');
+            const homeGrid = document.getElementById('homeGrid');
+            const fridgeGrid = document.getElementById('fridgeGrid');
+
+            const chipsSection = document.getElementById('chipsSection');
+            const cakesSection = document.getElementById('cakesSection');
+            const homeSection = document.getElementById('homeSection');
+            const fridgeSection = document.getElementById('fridgeSection');
+
+            document.getElementById('chipsCount').textContent = chipsList.length;
+            document.getElementById('cakesCount').textContent = cakesList.length;
+            document.getElementById('homeCount').textContent = homeList.length;
+            document.getElementById('fridgeCount').textContent = fridgeList.length;
+
+            if (query.length > 0) {
+                chipsSection.style.display = chipsList.length > 0 ? 'block' : 'none';
+                cakesSection.style.display = cakesList.length > 0 ? 'block' : 'none';
+                homeSection.style.display = homeList.length > 0 ? 'block' : 'none';
+                fridgeSection.style.display = fridgeList.length > 0 ? 'block' : 'none';
+            } else {
+                chipsSection.style.display = activeCategory === 'chips' ? 'block' : 'none';
+                cakesSection.style.display = activeCategory === 'cakes' ? 'block' : 'none';
+                homeSection.style.display = activeCategory === 'home' ? 'block' : 'none';
+                fridgeSection.style.display = activeCategory === 'fridge' ? 'block' : 'none';
+            }
+
+            chipsGrid.innerHTML = buildCardsHTML(chipsList);
+            cakesGrid.innerHTML = buildCardsHTML(cakesList);
+            homeGrid.innerHTML = buildCardsHTML(homeList);
+            fridgeGrid.innerHTML = buildCardsHTML(fridgeList);
+
+            if (chipsList.length === 0 && cakesList.length === 0 && homeList.length === 0 && fridgeList.length === 0) {
+                chipsSection.style.display = 'block';
+                chipsGrid.innerHTML = `<div class="empty-notice">هیچ شتێک بۆ "${query}" نەدۆزرایەوە</div>`;
+            }
+        }
+
+        function filterItems() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const filteredChips = chipsItems.filter(i => (i.title || '').toLowerCase().includes(q));
+            const filteredCakes = cakesItems.filter(i => (i.title || '').toLowerCase().includes(q));
+            const filteredHome = homeItems.filter(i => (i.title || '').toLowerCase().includes(q));
+            const filteredFridge = fridgeItems.filter(i => (i.title || '').toLowerCase().includes(q));
+            renderAll(filteredChips, filteredCakes, filteredHome, filteredFridge, q);
+        }
+
+        // ڕێندەرکردنی قایمە و حیساب
+        function renderBillModal() {
+            const body = document.getElementById('billModalBody');
+            const ids = Object.keys(selectedCart);
+
+            if (ids.length === 0) {
+                body.innerHTML = `
+                    <div class="info-card-box" style="color: var(--text-muted); font-size: 13px;">
+                        هێشتا هیچ کاڵایەکت دەستنیشان نەکردووە.<br>
+                        کلیک لەسەر هەر وێنەیەک یان دوگمەی «دەستنیشانکردن» بکە بۆ ئەوەی لێرە حیساب بکرێت.
+                    </div>
+                `;
+                return;
+            }
+
+            let grandTotal = 0;
+            let hasUnknown = false;
+
+            const rowsHTML = ids.map(id => {
+                const item = allProductsMap[id];
+                const qty = selectedCart[id];
+                const calc = calculateItemSubtotal(item.title, qty);
+                if (parsePricing(item.title).unknownPrice) {
+                    hasUnknown = true;
+                }
+                grandTotal += calc.total;
+
+                return `
+                    <div class="bill-row">
+                        <div class="bill-item-info">
+                            <div class="bill-item-name">${item.title}</div>
+                            <div class="bill-item-math">${calc.detailText}</div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                            <div class="qty-controls">
+                                <button type="button" class="qty-btn plus" onclick="changeItemQty('${id}', 1)">+</button>
+                                <span class="qty-val">${toKurdishDigits(qty)}</span>
+                                <button type="button" class="qty-btn" onclick="changeItemQty('${id}', -1)">−</button>
+                            </div>
+                            <button type="button" class="remove-row-btn" onclick="removeBillItem('${id}')">لابردن</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            body.innerHTML = `
+                <div class="bill-list">${rowsHTML}</div>
+                <div class="bill-summary">
+                    <div class="total-box">
+                        <span class="total-label">کۆی گشتی حیساب:</span>
+                        <span class="total-amount">${formatIQD(grandTotal)}${hasUnknown ? ' +' : ''}</span>
+                    </div>
+                    <button type="button" class="clear-bill-btn" onclick="clearAllBill()">سڕینەوەی هەموو قایمەکە</button>
+                </div>
+            `;
+        }
+
+        function openModal(modalId) {
+            closeAllModals();
+            if (modalId === 'billModal') {
+                renderBillModal();
+            }
+            document.getElementById(modalId).classList.add('open');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('open'));
+        }
+
+        function closeModalOnBackdrop(e, modalId) {
+            if (e.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        renderAll(chipsItems, cakesItems, homeItems, fridgeItems);
+    </script>
+</body>
+</html>
